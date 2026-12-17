@@ -8,10 +8,9 @@ import com.example.api.catalog.exception.ConflictException;
 import com.example.api.catalog.exception.ResourceNotFoundException;
 import com.example.api.catalog.mapper.CourseMapper;
 import com.example.api.catalog.repository.CoursesRepository;
-
-import com.example.dto.CourseCreate;
-import com.example.dto.CoursePage;
-import com.example.dto.CoursePatch;
+import com.example.dto.academiccatalog.CourseCreate;
+import com.example.dto.academiccatalog.CoursePage;
+import com.example.dto.academiccatalog.CoursePatch;
 import org.jspecify.annotations.Nullable;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -66,7 +65,7 @@ public class CourseService {
     }
 
     @Transactional
-    public com.example.dto.Course createCourse(CourseCreate courseCreate) {
+    public com.example.dto.academiccatalog.Course createCourse(CourseCreate courseCreate) {
         Course course = new Course();
         UUID tenantId = TenantContext.getTenantId();
         if (coursesRepository.existsByTenantIdAndCode(tenantId, courseCreate.getCode())) {
@@ -80,7 +79,7 @@ public class CourseService {
         
         return  courseMapper.toDto(coursesRepository.save(course));
     }
-    public com.example.dto.Course getCourse(UUID courseId) {
+    public com.example.dto.academiccatalog.Course getCourse(UUID courseId) {
         UUID tenantId = TenantContext.getTenantId();
         return coursesRepository.findByIdAndTenantId(courseId, tenantId)
                 .map(courseMapper::toDto)
@@ -88,7 +87,7 @@ public class CourseService {
     }
 
     @Transactional
-    public com.example.dto.Course updateCourse(UUID courseId, CoursePatch patch) {
+    public com.example.dto.academiccatalog.Course updateCourse(UUID courseId, CoursePatch patch) {
         UUID tenantId = TenantContext.getTenantId();
         Course course = coursesRepository.findByIdAndTenantId(courseId, tenantId)
                 .orElseThrow(() -> new ResourceNotFoundException("Curso no encontrado"));
@@ -114,7 +113,7 @@ public class CourseService {
     }
 
     @Transactional
-    public com.example.dto.Course reactivateCourse(UUID courseId) {
+    public com.example.dto.academiccatalog.Course reactivateCourse(UUID courseId) {
         Course course = findCourseInTenant(courseId);
         course.setStatus("ACTIVE");
         return courseMapper.toDto(course);

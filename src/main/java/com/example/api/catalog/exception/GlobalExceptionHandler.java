@@ -1,7 +1,7 @@
 package com.example.api.catalog.exception;
 
-import com.example.dto.ApiError;
-import com.example.dto.ApiErrorDetailsInner;
+import com.example.dto.academiccatalog.ApiError;
+import com.example.dto.academiccatalog.ApiErrorDetailsInner;
 import jakarta.validation.ConstraintViolationException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;

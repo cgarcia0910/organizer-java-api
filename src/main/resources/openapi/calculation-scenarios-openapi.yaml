@@ -1,0 +1,297 @@
+openapi: 3.1.0
+info:
+  title: Calculation Scenario API
+  version: 1.0.0
+  summary: API multitenant para gestionar escenarios de calculo.
+  description: |
+    API REST para gestionar los escenarios de calculo de cada tenant.
+
+    Seguridad y multitenancy:
+    - Todas las operaciones requieren un JWT Bearer válido.
+    - El tenant y los roles se obtienen exclusivamente de claims verificados del token.
+    - El backend debe aplicar aislamiento por tenant en cada lectura y escritura.
+    - Los roles documentados son CATALOG_ADMIN, CATALOG_EDITOR, CATALOG_READER y TEACHER.
+    - La seguridad declarativa de OpenAPI describe requisitos de autenticación; la autorización por
+      roles y las comprobaciones de propiedad deben aplicarse en el servidor.
+servers:
+  - url: https://api.example.com/calculation-scenario/v1
+    description: URL base de ejemplo; sustituir por el entorno real.
+tags:
+  - name: Scenarios
+    description: Scenario management
+  - name: Scenario Groups
+    description: Scenario groups and subject assignments
+security:
+  - bearerAuth: []
+paths:
+  /scenarios:
+    get:
+      tags:
+        - Scenarios
+      summary: Get all calculation scenarios
+      operationId: getScenarios
+      responses:
+        '200':
+          description: List of scenarios
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Scenario'
+
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+    post:
+      tags:
+        - Scenarios
+      summary: Create a calculation scenario
+      operationId: createScenario
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateScenarioRequest'
+      responses:
+        '201':
+          description: Scenario created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Scenario'
+
+        '400':
+          $ref: '#/components/responses/BadRequest'
+
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /scenarios/{idScenario}/groups:
+    parameters:
+      - name: idScenario
+        in: path
+        required: true
+        description: Scenario identifier
+        schema:
+          type: string
+          format: uuid
+
+    get:
+      tags:
+        - Scenario Groups
+      summary: Get groups assigned to a scenario
+      operationId: getScenarioGroups
+      responses:
+        '200':
+          description: Scenario groups with assigned subjects and teachers
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ScenarioGroup'
+
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+    post:
+      tags:
+        - Scenario Groups
+      summary: Create a scenario group with subject assignments
+      operationId: createScenarioGroup
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateScenarioGroupRequest'
+            example:
+              groupName: Group A
+              courseId: 7e4f2d10-0d3a-4a2e-8f2e-12d44a8c1234
+              subjectAssignments:
+                - subjectId: 1a4f2d10-0d3a-4a2e-8f2e-12d44a8c1234
+                  teacherId: 2b4f2d10-0d3a-4a2e-8f2e-12d44a8c1234
+                - subjectId: 3c4f2d10-0d3a-4a2e-8f2e-12d44a8c1234
+                  teacherId: 4d4f2d10-0d3a-4a2e-8f2e-12d44a8c1234
+      responses:
+        '201':
+          description: Scenario group created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ScenarioGroup'
+
+        '400':
+          $ref: '#/components/responses/BadRequest'
+
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+components:
+
+  schemas:
+
+    Scenario:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        description:
+          type: string
+          nullable: true
+      required:
+        - id
+        - name
+
+    CreateScenarioRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          example: Scenario 2026
+        description:
+          type: string
+          nullable: true
+          example: Calculation scenario for academic year 2026
+      required:
+        - name
+
+    ScenarioGroup:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        course:
+          $ref: '#/components/schemas/Course'
+        subjectAssignments:
+          type: array
+          items:
+            $ref: '#/components/schemas/SubjectAssignment'
+      required:
+        - id
+        - name
+        - course
+        - subjectAssignments
+
+    Course:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+      required:
+        - id
+        - name
+
+    SubjectAssignment:
+      type: object
+      properties:
+        subject:
+          $ref: '#/components/schemas/Subject'
+        teacher:
+          $ref: '#/components/schemas/Teacher'
+      required:
+        - subject
+        - teacher
+
+    Subject:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+      required:
+        - id
+        - name
+
+    Teacher:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+      required:
+        - id
+        - name
+
+    CreateScenarioGroupRequest:
+      type: object
+      properties:
+        groupName:
+          type: string
+          example: Group A
+        courseId:
+          type: string
+          format: uuid
+        subjectAssignments:
+          type: array
+          items:
+            $ref: '#/components/schemas/CreateSubjectAssignment'
+      required:
+        - groupName
+        - courseId
+        - subjectAssignments
+
+    CreateSubjectAssignment:
+      type: object
+      properties:
+        subjectId:
+          type: string
+          format: uuid
+        teacherId:
+          type: string
+          format: uuid
+      required:
+        - subjectId
+        - teacherId
+
+    Error:
+      type: object
+      properties:
+        code:
+          type: string
+        message:
+          type: string
+
+  responses:
+
+    BadRequest:
+      description: Invalid request
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+
+    NotFound:
+      description: Resource not found
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+
+    InternalServerError:
+      description: Internal server error
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'

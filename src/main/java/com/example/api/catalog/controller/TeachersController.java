@@ -1,8 +1,8 @@
 package com.example.api.catalog.controller;
 
-import com.example.api.TeachersApi;
+import com.example.api.academiccatalog.TeachersApi;
 import com.example.api.catalog.service.TeacherService;
-import com.example.dto.*;
+import com.example.dto.academiccatalog.*;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
