@@ -1,0 +1,22 @@
+INSERT INTO public.calculation_rules
+("name", description, rule_type, rule_entity)
+VALUES('Prefered min max free periods between classes', 'Minimo y maximo numero de slots u horas libres entre clases de un profesor', 'SOFT', 'TEACHER');
+INSERT INTO public.calculation_rules
+("name", description, rule_type, rule_entity)
+VALUES('Prefered concentrate clasess in selected days', 'Establece la preferencia de en que dias concentrar las clases de un profesor', 'SOFT', 'TEACHER');
+INSERT INTO public.calculation_rules
+("name", description, rule_type, rule_entity)
+VALUES('Prefered hours', 'Establece la preferencia horaria de un profesor', 'SOFT', 'TEACHER');
+
+INSERT INTO public.calculation_rules_params
+(id, rule_id, "name", description, param_type)
+VALUES(NULL, 'f2f1e5fe-b495-4970-9fec-4b08e800e7bb'::uuid, 'Min', 'Mínimo número de periodos entre clases preferido', 'NUMBER');
+INSERT INTO public.calculation_rules_params
+(id, rule_id, "name", description, param_type)
+VALUES(NULL, 'f2f1e5fe-b495-4970-9fec-4b08e800e7bb'::uuid, 'Max', 'Máximo número de periodos entre clases preferido', 'NUMBER');
+INSERT INTO public.calculation_rules_params
+(id, rule_id, "name", description, param_type)
+VALUES(NULL, '05dca1b9-a1c6-4bbe-bc28-c4912a85d0e7'::uuid, 'Prefered Days', 'Días preferidos para concentrar las clases', 'DAYS_SELECTOR');
+INSERT INTO public.calculation_rules_params
+(id, rule_id, "name", description, param_type)
+VALUES(NULL, '0fadafe0-cdda-4da4-b435-0c83c409eb02'::uuid, 'Prefered Days Hours', 'Horas preferidas dentro de la semana para impartir las clases', 'DAYS_HOURS_SELECTOR');

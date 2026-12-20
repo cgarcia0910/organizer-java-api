@@ -638,30 +638,30 @@ paths:
 #        '404': {$ref: '#/components/responses/NotFound'}
 #        '409': {$ref: '#/components/responses/Conflict'}
 #        '500': {$ref: '#/components/responses/InternalServerError'}
-#  /courses/{courseId}/subjects/{subjectId}/teachers:
-#    parameters:
-#      - $ref: '#/components/parameters/CourseId'
-#      - $ref: '#/components/parameters/SubjectId'
-#    get:
-#      tags: [Queries]
-#      operationId: listTeachersForSubject
-#      summary: Listar docentes habilitados para una asignatura
-#      description: Devuelve docentes con habilitaciones efectivas. No permite acceso a TEACHER.
-#      x-required-roles: [CATALOG_ADMIN, CATALOG_EDITOR, CATALOG_READER]
-#      parameters:
-#        - $ref: '#/components/parameters/Page'
-#        - $ref: '#/components/parameters/Size'
-#      responses:
-#        '200':
-#          description: Página de docentes habilitados.
-#          content:
-#            application/json:
-#              schema: {$ref: '#/components/schemas/TeacherPage'}
-#        '400': {$ref: '#/components/responses/BadRequest'}
-#        '401': {$ref: '#/components/responses/Unauthorized'}
-#        '403': {$ref: '#/components/responses/Forbidden'}
-#        '404': {$ref: '#/components/responses/NotFound'}
-#        '500': {$ref: '#/components/responses/InternalServerError'}
+  /courses/{courseId}/subjects/{subjectId}/teachers:
+    parameters:
+      - $ref: '#/components/parameters/CourseId'
+      - $ref: '#/components/parameters/SubjectId'
+    get:
+      tags: [Queries]
+      operationId: listTeachersForSubject
+      summary: Listar docentes habilitados para una asignatura
+      description: Devuelve docentes con habilitaciones efectivas. No permite acceso a TEACHER.
+      x-required-roles: [CATALOG_ADMIN, CATALOG_EDITOR, CATALOG_READER]
+      parameters:
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/Size'
+      responses:
+        '200':
+          description: Página de docentes habilitados.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/TeacherPage'}
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '500': {$ref: '#/components/responses/InternalServerError'}
 components:
   securitySchemes:
     bearerAuth:

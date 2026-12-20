@@ -21,6 +21,10 @@ tags:
     description: Scenario management
   - name: Scenario Groups
     description: Scenario groups and subject assignments
+  - name: Rules
+    description: Calculation rules catalog
+  - name: Scenario Rules
+    description: Calculation rules assigned to scenarios and their parameter values
 security:
   - bearerAuth: []
 paths:
@@ -134,10 +138,267 @@ paths:
 
         '500':
           $ref: '#/components/responses/InternalServerError'
+  /rules:
+    get:
+      tags:
+        - Rules
+      summary: Get all calculation rules with their parameters
+      operationId: getRules
+      responses:
+        '200':
+          description: Calculation rules, each with its list of parameters
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Rule'
+
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /scenarios/{idScenario}/rules:
+    parameters:
+      - name: idScenario
+        in: path
+        required: true
+        description: Scenario identifier
+        schema:
+          type: string
+          format: uuid
+
+    get:
+      tags:
+        - Scenario Rules
+      summary: Get rules assigned to a scenario with their parameter values
+      operationId: getScenarioRules
+      responses:
+        '200':
+          description: Scenario rules with their parameters and stored values
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ScenarioRule'
+
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+    post:
+      tags:
+        - Scenario Rules
+      summary: Assign a rule to a scenario with parameter values
+      operationId: createScenarioRule
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateScenarioRuleRequest'
+      responses:
+        '201':
+          description: Scenario rule created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ScenarioRule'
+
+        '400':
+          $ref: '#/components/responses/BadRequest'
+
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+    put:
+      tags:
+        - Scenario Rules
+      summary: Update parameter values of scenario rules
+      operationId: updateScenarioRuleParams
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateScenarioRuleParamsRequest'
+      responses:
+        '200':
+          description: Scenario rules after the update
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ScenarioRule'
+
+        '400':
+          $ref: '#/components/responses/BadRequest'
+
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+        '500':
+          $ref: '#/components/responses/InternalServerError'
 
 components:
 
   schemas:
+
+    Rule:
+      type: object
+      description: Calculation rule. ruleType is HARD or SOFT; ruleEntity is TEACHER, SUBJECT or GROUP_SUBJECT_TEACHER.
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        description:
+          type: string
+        ruleType:
+          type: string
+          example: HARD
+        ruleEntity:
+          type: string
+          example: TEACHER
+        params:
+          type: array
+          items:
+            $ref: '#/components/schemas/RuleParam'
+      required:
+        - id
+        - name
+        - description
+        - ruleType
+        - ruleEntity
+        - params
+
+    RuleParam:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        description:
+          type: string
+          nullable: true
+        paramType:
+          type: string
+      required:
+        - id
+        - name
+        - paramType
+
+    ScenarioRule:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: Identifier of the scenario rule assignment
+        ruleId:
+          type: string
+          format: uuid
+        name:
+          type: string
+        description:
+          type: string
+        ruleType:
+          type: string
+        ruleEntity:
+          type: string
+        params:
+          type: array
+          items:
+            $ref: '#/components/schemas/ScenarioRuleParam'
+      required:
+        - id
+        - ruleId
+        - name
+        - description
+        - ruleType
+        - ruleEntity
+        - params
+
+    ScenarioRuleParam:
+      type: object
+      properties:
+        paramId:
+          type: string
+          format: uuid
+        name:
+          type: string
+        description:
+          type: string
+          nullable: true
+        paramType:
+          type: string
+        value:
+          description: Stored JSON value of the parameter
+          nullable: true
+      required:
+        - paramId
+        - name
+        - paramType
+
+    CreateScenarioRuleRequest:
+      type: object
+      properties:
+        ruleId:
+          type: string
+          format: uuid
+        params:
+          type: array
+          items:
+            $ref: '#/components/schemas/ScenarioRuleParamValue'
+      required:
+        - ruleId
+
+    ScenarioRuleParamValue:
+      type: object
+      properties:
+        paramId:
+          type: string
+          format: uuid
+        value:
+          description: JSON value of the parameter
+          nullable: true
+      required:
+        - paramId
+
+    UpdateScenarioRuleParamsRequest:
+      type: object
+      properties:
+        params:
+          type: array
+          items:
+            $ref: '#/components/schemas/UpdateScenarioRuleParamValue'
+      required:
+        - params
+
+    UpdateScenarioRuleParamValue:
+      type: object
+      properties:
+        scenarioRuleId:
+          type: string
+          format: uuid
+        paramId:
+          type: string
+          format: uuid
+        value:
+          description: New JSON value of the parameter
+          nullable: true
+      required:
+        - scenarioRuleId
+        - paramId
 
     Scenario:
       type: object

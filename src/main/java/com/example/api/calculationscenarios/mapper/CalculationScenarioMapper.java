@@ -1,16 +1,26 @@
 package com.example.api.calculationscenarios.mapper;
 
+import com.example.api.calculationscenarios.entity.CalculationRule;
+import com.example.api.calculationscenarios.entity.CalculationRuleParam;
 import com.example.api.calculationscenarios.entity.CalculationScenario;
 import com.example.api.calculationscenarios.entity.CalculationScenarioGroup;
+import com.example.api.calculationscenarios.entity.CalculationScenarioRule;
 import com.example.api.catalog.entity.Course;
 import com.example.api.catalog.entity.Subject;
 import com.example.api.catalog.entity.Teacher;
+import com.example.dto.calculationscenarios.Rule;
+import com.example.dto.calculationscenarios.RuleParam;
 import com.example.dto.calculationscenarios.Scenario;
 import com.example.dto.calculationscenarios.ScenarioGroup;
+import com.example.dto.calculationscenarios.ScenarioRule;
+import com.example.dto.calculationscenarios.ScenarioRuleParam;
 import com.example.dto.calculationscenarios.SubjectAssignment;
+import com.fasterxml.jackson.databind.JsonNode;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
+import java.util.Map;
+import java.util.UUID;
 
 @Component
 public class CalculationScenarioMapper {
@@ -32,6 +42,47 @@ public class CalculationScenarioMapper {
 
     public SubjectAssignment toSubjectAssignment(Subject subject, Teacher teacher) {
         return new SubjectAssignment(toSubject(subject), toTeacher(teacher));
+    }
+
+    public Rule toRule(CalculationRule rule, List<CalculationRuleParam> params) {
+        return new Rule()
+                .id(rule.getId())
+                .name(rule.getName())
+                .description(rule.getDescription())
+                .ruleType(rule.getRuleType())
+                .ruleEntity(rule.getRuleEntity())
+                .params(params.stream().map(this::toRuleParam).toList());
+    }
+
+    public ScenarioRule toScenarioRule(CalculationScenarioRule scenarioRule, CalculationRule rule,
+                                       List<CalculationRuleParam> params, Map<UUID, JsonNode> valuesByParamId) {
+        return new ScenarioRule()
+                .id(scenarioRule.getId())
+                .ruleId(rule.getId())
+                .name(rule.getName())
+                .description(rule.getDescription())
+                .ruleType(rule.getRuleType())
+                .ruleEntity(rule.getRuleEntity())
+                .params(params.stream()
+                        .map(p -> toScenarioRuleParam(p, valuesByParamId.get(p.getId())))
+                        .toList());
+    }
+
+    private RuleParam toRuleParam(CalculationRuleParam param) {
+        return new RuleParam()
+                .id(param.getId())
+                .name(param.getName())
+                .description(param.getDescription())
+                .paramType(param.getParamType());
+    }
+
+    private ScenarioRuleParam toScenarioRuleParam(CalculationRuleParam param, JsonNode value) {
+        return new ScenarioRuleParam()
+                .paramId(param.getId())
+                .name(param.getName())
+                .description(param.getDescription())
+                .paramType(param.getParamType())
+                .value(value);
     }
 
     private com.example.dto.calculationscenarios.Course toCourse(Course course) {
