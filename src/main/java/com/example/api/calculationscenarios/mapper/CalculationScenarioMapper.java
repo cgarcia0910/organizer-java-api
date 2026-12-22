@@ -16,6 +16,7 @@ import com.example.dto.calculationscenarios.ScenarioRule;
 import com.example.dto.calculationscenarios.ScenarioRuleParam;
 import com.example.dto.calculationscenarios.SubjectAssignment;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
@@ -82,8 +83,16 @@ public class CalculationScenarioMapper {
                 .name(param.getName())
                 .description(param.getDescription())
                 .paramType(param.getParamType())
-                .value(value);
+                .value(toPlainValue(value));
     }
+
+    // Convert the JSON tree to plain Java values; serializing a JsonNode directly
+    // exposes its internal bean properties (array, empty, nodeType...) instead of the JSON.
+    private Object toPlainValue(JsonNode value) {
+        return value == null ? null : VALUE_MAPPER.convertValue(value, Object.class);
+    }
+
+    private static final ObjectMapper VALUE_MAPPER = new ObjectMapper();
 
     private com.example.dto.calculationscenarios.Course toCourse(Course course) {
         return new com.example.dto.calculationscenarios.Course()

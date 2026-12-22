@@ -43,22 +43,22 @@ public class CalculationScenarioRuleService {
     private final CalculationScenarioRuleRepository scenarioRuleRepository;
     private final CalculationScenarioRuleParamRepository scenarioRuleParamRepository;
     private final CalculationScenarioMapper mapper;
-    private final ObjectMapper objectMapper;
+
+    // Local instance: the application context does not expose an ObjectMapper bean.
+    private static final ObjectMapper OBJECT_MAPPER = new ObjectMapper();
 
     public CalculationScenarioRuleService(CalculationScenarioRepository scenarioRepository,
                                           CalculationRuleRepository ruleRepository,
                                           CalculationRuleParamRepository ruleParamRepository,
                                           CalculationScenarioRuleRepository scenarioRuleRepository,
                                           CalculationScenarioRuleParamRepository scenarioRuleParamRepository,
-                                          CalculationScenarioMapper mapper,
-                                          ObjectMapper objectMapper) {
+                                          CalculationScenarioMapper mapper) {
         this.scenarioRepository = scenarioRepository;
         this.ruleRepository = ruleRepository;
         this.ruleParamRepository = ruleParamRepository;
         this.scenarioRuleRepository = scenarioRuleRepository;
         this.scenarioRuleParamRepository = scenarioRuleParamRepository;
         this.mapper = mapper;
-        this.objectMapper = objectMapper;
     }
 
     public List<ScenarioRule> listScenarioRules(UUID scenarioId) {
@@ -157,7 +157,7 @@ public class CalculationScenarioRuleService {
     }
 
     private JsonNode toJson(Object value) {
-        return value == null ? null : objectMapper.valueToTree(value);
+        return value == null ? null : OBJECT_MAPPER.valueToTree(value);
     }
 
     private CalculationScenario findScenarioInTenant(UUID scenarioId, UUID tenantId) {
