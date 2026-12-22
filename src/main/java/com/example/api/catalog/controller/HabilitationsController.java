@@ -1,11 +1,11 @@
 package com.example.api.catalog.controller;
 
-import com.example.api.HabilitationsApi;
+import com.example.api.academiccatalog.HabilitationsApi;
 import com.example.api.catalog.service.HabilitationsService;
-import com.example.dto.Habilitation;
-import com.example.dto.HabilitationCreate;
-import com.example.dto.HabilitationPage;
-import com.example.dto.HabilitationStatus;
+import com.example.dto.academiccatalog.Habilitation;
+import com.example.dto.academiccatalog.HabilitationCreate;
+import com.example.dto.academiccatalog.HabilitationPage;
+import com.example.dto.academiccatalog.HabilitationStatus;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;

@@ -8,9 +8,9 @@ import com.example.api.catalog.entity.Teacher;
 import com.example.api.catalog.exception.ResourceNotFoundException;
 import com.example.api.catalog.mapper.TeacherMapper;
 import com.example.api.catalog.repository.TeacherRepository;
-import com.example.dto.TeacherCreate;
-import com.example.dto.TeacherPage;
-import com.example.dto.TeacherPatch;
+import com.example.dto.academiccatalog.TeacherCreate;
+import com.example.dto.academiccatalog.TeacherPage;
+import com.example.dto.academiccatalog.TeacherPatch;
 import org.jspecify.annotations.Nullable;
 import com.example.api.catalog.exception.ConflictException;
 import org.springframework.data.domain.Page;
@@ -62,7 +62,7 @@ public class TeacherService {
     }
 
     @Transactional
-    public com.example.dto.Teacher createTeacher(TeacherCreate teacherCreate) {
+    public com.example.dto.academiccatalog.Teacher createTeacher(TeacherCreate teacherCreate) {
         UUID tenantId = TenantContext.getTenantId();
         Optional<Teacher> existingTeacher = teacherRepository.getByTenantIdAndEmailIgnoreCase(tenantId, teacherCreate.getEmail());
         if(existingTeacher.isPresent()) {
@@ -78,7 +78,7 @@ public class TeacherService {
     }
 
     @Transactional
-    public com.example.dto.Teacher updateTeacher(UUID teacherId, TeacherPatch patch) {
+    public com.example.dto.academiccatalog.Teacher updateTeacher(UUID teacherId, TeacherPatch patch) {
         UUID tenantId = TenantContext.getTenantId();
         Teacher teacher = teacherRepository.findByIdAndTenantId(teacherId, tenantId)
             .orElseThrow(() -> new ResourceNotFoundException("Teacher no encontrado"));

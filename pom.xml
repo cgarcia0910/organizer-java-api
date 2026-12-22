@@ -159,7 +159,7 @@
 
 				<executions>
 					<execution>
-						<id>generate-openapi</id>
+						<id>generate-openapi-academic-catalog</id>
 						<goals>
 							<goal>generate</goal>
 						</goals>
@@ -170,8 +170,37 @@
 
 							<generatorName>spring</generatorName>
 
-							<apiPackage>com.example.api</apiPackage>
-							<modelPackage>com.example.dto</modelPackage>
+							<apiPackage>com.example.api.academiccatalog</apiPackage>
+							<modelPackage>com.example.dto.academiccatalog</modelPackage>
+
+							<output>${project.build.directory}/generated-sources/openapi/academic-catalog</output>
+							<configOptions>
+								<interfaceOnly>true</interfaceOnly>
+								<useSpringBoot3>true</useSpringBoot3>
+								<useTags>true</useTags>
+								<useBeanValidation>true</useBeanValidation>
+								<skipDefaultInterface>true</skipDefaultInterface>
+								<useResponseEntity>true</useResponseEntity>
+								<documentationProvider>springdoc</documentationProvider>
+								<openApiNullable>false</openApiNullable>
+							</configOptions>
+						</configuration>
+					</execution>
+					<execution>
+						<id>generate-openapi-calculation-scenarios</id>
+						<goals>
+							<goal>generate</goal>
+						</goals>
+						<configuration>
+							<inputSpec>
+								${project.basedir}/src/main/resources/openapi/calculation-scenarios-openapi.yaml
+							</inputSpec>
+
+							<generatorName>spring</generatorName>
+
+							<apiPackage>com.example.api.calculationscenarios</apiPackage>
+							<modelPackage>com.example.dto.calculationscenarios</modelPackage>
+							<output>${project.build.directory}/generated-sources/openapi/calculation-scenarios</output>
 
 							<configOptions>
 								<interfaceOnly>true</interfaceOnly>

@@ -1,8 +1,8 @@
 package com.example.api.catalog.controller;
 
-import com.example.api.SubjectsApi;
+import com.example.api.academiccatalog.SubjectsApi;
 import com.example.api.catalog.service.SubjectService;
-import com.example.dto.*;
+import com.example.dto.academiccatalog.*;
 import org.jspecify.annotations.Nullable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

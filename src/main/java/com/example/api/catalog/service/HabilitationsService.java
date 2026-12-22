@@ -13,7 +13,7 @@ import com.example.api.catalog.repository.CoursesRepository;
 import com.example.api.catalog.repository.HabilitationsRepository;
 import com.example.api.catalog.repository.SubjectRepository;
 import com.example.api.catalog.repository.TeacherRepository;
-import com.example.dto.*;
+import com.example.dto.academiccatalog.*;
 import jakarta.validation.Valid;
 import com.example.api.catalog.exception.ConflictException;
 import org.springframework.data.domain.Page;

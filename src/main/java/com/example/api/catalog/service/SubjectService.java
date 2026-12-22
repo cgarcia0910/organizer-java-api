@@ -11,11 +11,11 @@ import com.example.api.catalog.exception.ResourceNotFoundException;
 import com.example.api.catalog.mapper.SubjectMapper;
 import com.example.api.catalog.repository.CoursesRepository;
 import com.example.api.catalog.repository.SubjectRepository;
-import com.example.dto.CoursePage;
-import com.example.dto.SubjectCreate;
-import com.example.dto.SubjectPage;
-import com.example.dto.SubjectPatch;
-import com.example.dto.UpdateSubjectsRequest;
+import com.example.dto.academiccatalog.CoursePage;
+import com.example.dto.academiccatalog.SubjectCreate;
+import com.example.dto.academiccatalog.SubjectPage;
+import com.example.dto.academiccatalog.SubjectPatch;
+import com.example.dto.academiccatalog.UpdateSubjectsRequest;
 import org.jspecify.annotations.Nullable;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -47,7 +47,7 @@ public class SubjectService {
     }
 
     @Transactional
-    public List<com.example.dto.Subject> createSubject(UUID courseId, List<SubjectCreate> subjectCreateList) {
+    public List<com.example.dto.academiccatalog.Subject> createSubject(UUID courseId, List<SubjectCreate> subjectCreateList) {
         UUID tenantId = TenantContext.getTenantId();
         coursesRepository.findByIdAndTenantId(courseId, tenantId)
                 .orElseThrow(() -> new ResourceNotFoundException("Curso no encontrado"));
@@ -74,7 +74,7 @@ public class SubjectService {
     }
 
     @Transactional
-    public List<com.example.dto.Subject> updateSubjects(UUID courseId, UpdateSubjectsRequest updateSubjectsRequest) {
+    public List<com.example.dto.academiccatalog.Subject> updateSubjects(UUID courseId, UpdateSubjectsRequest updateSubjectsRequest) {
         UUID tenantId = TenantContext.getTenantId();
         coursesRepository.findByIdAndTenantId(courseId, tenantId)
                 .orElseThrow(() -> new ResourceNotFoundException("Curso no encontrado"));
@@ -96,7 +96,7 @@ public class SubjectService {
         findInCourse(deleteIds, tenantId, courseId).values()
                 .forEach(subject -> subject.setStatus("INACTIVE"));
 
-        List<com.example.dto.Subject> result = new ArrayList<>();
+        List<com.example.dto.academiccatalog.Subject> result = new ArrayList<>();
         if (!toCreate.isEmpty()) {
             result.addAll(createSubject(courseId, toCreate));
         }

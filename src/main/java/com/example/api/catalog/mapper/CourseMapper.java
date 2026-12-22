@@ -1,13 +1,13 @@
 package com.example.api.catalog.mapper;
 
 import com.example.api.catalog.entity.Course;
-import com.example.dto.CourseStatus;
+import com.example.dto.academiccatalog.CourseStatus;
 import org.springframework.stereotype.Component;
 
 @Component
 public class CourseMapper {
-    public com.example.dto.Course toDto(Course course) {
-        com.example.dto.Course dto = new com.example.dto.Course();
+    public com.example.dto.academiccatalog.Course toDto(Course course) {
+        com.example.dto.academiccatalog.Course dto = new com.example.dto.academiccatalog.Course();
         dto.setId(course.getId());
         dto.setCode(course.getCode());
         dto.setName(course.getName());

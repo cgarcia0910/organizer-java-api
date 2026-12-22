@@ -1,11 +1,12 @@
 package com.example.api.catalog.controller;
 
-import com.example.api.CoursesApi;
+import com.example.api.academiccatalog.CoursesApi;
+
+import com.example.dto.academiccatalog.Course;
+import com.example.dto.academiccatalog.CourseCreate;
+import com.example.dto.academiccatalog.CoursePage;
+import com.example.dto.academiccatalog.CoursePatch;
 import com.example.api.catalog.service.CourseService;
-import com.example.dto.Course;
-import com.example.dto.CourseCreate;
-import com.example.dto.CoursePage;
-import com.example.dto.CoursePatch;
 import org.jspecify.annotations.Nullable;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
