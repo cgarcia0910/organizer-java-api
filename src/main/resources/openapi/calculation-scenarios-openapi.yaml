@@ -138,6 +138,41 @@ paths:
 
         '500':
           $ref: '#/components/responses/InternalServerError'
+  /scenarios/{idScenario}/calculate:
+    parameters:
+      - name: idScenario
+        in: path
+        required: true
+        description: Scenario identifier
+        schema:
+          type: string
+          format: uuid
+
+    get:
+      tags:
+        - Scenarios
+      summary: Calculate the weekly timetable of a scenario
+      description: Calculated on each request by the external solver; the result is not stored.
+      operationId: calculateScenario
+      responses:
+        '200':
+          description: Timetable grouped by course and group
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/CourseTimetable'
+
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+        '409':
+          $ref: '#/components/responses/Conflict'
+
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
   /rules:
     get:
       tags:
@@ -526,6 +561,69 @@ components:
         - subjectId
         - teacherId
 
+    CourseTimetable:
+      type: object
+      properties:
+        curso_id:
+          type: string
+          format: uuid
+        curso_nombre:
+          type: string
+        grupos:
+          type: array
+          items:
+            $ref: '#/components/schemas/GroupTimetable'
+      required:
+        - curso_id
+        - curso_nombre
+        - grupos
+
+    GroupTimetable:
+      type: object
+      properties:
+        grupo_id:
+          type: string
+          format: uuid
+        grupo_nombre:
+          type: string
+        asignaciones:
+          type: array
+          items:
+            $ref: '#/components/schemas/TimetableEntry'
+      required:
+        - grupo_id
+        - grupo_nombre
+        - asignaciones
+
+    TimetableEntry:
+      type: object
+      properties:
+        dia_id:
+          type: integer
+          description: Day of the week, 0 (Lunes) to 4 (Viernes)
+          example: 0
+        dia_nombre:
+          type: string
+          example: Lunes
+        hora_id:
+          type: integer
+          description: Hour of the day, 0 to 5
+          example: 0
+        hora_nombre:
+          type: string
+          example: 1ª Hora
+        asignatura:
+          $ref: '#/components/schemas/Subject'
+        profesor:
+          $ref: '#/components/schemas/Teacher'
+      required:
+        - dia_id
+        - dia_nombre
+        - hora_id
+        - hora_nombre
+        - asignatura
+        - profesor
+
     Error:
       type: object
       properties:
@@ -545,6 +643,13 @@ components:
 
     NotFound:
       description: Resource not found
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+
+    Conflict:
+      description: No feasible timetable for the scenario
       content:
         application/json:
           schema:
